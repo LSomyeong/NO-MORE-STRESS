@@ -1,0 +1,120 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: var(--header-h);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 var(--side-pad);
+  background: var(--c-bg);
+  border-bottom: 1.5px solid var(--c-line);
+}
+
+/* ---------- Hamburger → X ---------- */
+.header__burger {
+  justify-self: start;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin-left: -8px;
+  display: grid;
+  place-items: center;
+}
+
+.header__burger span {
+  position: absolute;
+  left: 8px;
+  width: 28px;
+  height: 3.5px;
+  background: var(--c-line);
+  border-radius: 1px;
+  transition:
+    transform 0.4s var(--ease-spring),
+    opacity 0.2s ease,
+    background-color 0.2s ease;
+}
+.header__burger span:nth-child(1) {
+  transform: translateY(-9px);
+}
+.header__burger span:nth-child(3) {
+  transform: translateY(9px);
+}
+
+.header__burger:hover span {
+  background: var(--c-point);
+}
+
+.header__burger.is-open span:nth-child(1) {
+  transform: rotate(45deg);
+}
+.header__burger.is-open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+.header__burger.is-open span:nth-child(3) {
+  transform: rotate(-45deg);
+}
+
+/* ---------- Logo ---------- */
+.header__logo {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  color: var(--c-text-60);
+  transition:
+    color 0.25s ease,
+    transform 0.35s var(--ease-spring);
+}
+.header__logo:hover {
+  color: var(--c-point);
+  transform: rotate(-2deg) scale(1.05);
+}
+
+/* ---------- Login ---------- */
+.header__login {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--c-line);
+}
+
+.header__person {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+  transition:
+    fill 0.25s ease,
+    transform 0.35s var(--ease-spring);
+}
+.header__login:hover .header__person {
+  fill: var(--c-point);
+  transform: translateY(-2px) rotate(-6deg);
+}
+
+@media (max-width: 900px) {
+  .header__burger span {
+    width: 24px;
+    height: 3px;
+  }
+  .header__logo {
+    font-size: 16px;
+  }
+  .header__login {
+    font-size: 15px;
+    gap: 10px;
+  }
+  .header__person {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (max-width: 420px) {
+  .header__login-text {
+    display: none;
+  }
+}
