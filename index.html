@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NO MORE STRESS — SUNPLEWE</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- data-sidenav="true" : 왼쪽 세로 메뉴를 보여줄 페이지 -->
+<body data-sidenav="true">
+
+  <!-- 헤더와 메뉴는 js/common.js 가 자동으로 넣어줍니다 -->
+
+  <main class="home">
+
+    <!-- 타이틀: 글자는 js/home.js 가 한 글자씩 꾸며줍니다 -->
+    <h1 class="display-title" aria-label="NO MORE STRESS">
+      <span class="display-title__line display-title__line--top" id="titleTop">NO MORE</span>
+      <span class="display-title__line display-title__line--bottom" id="titleBottom">STRESS</span>
+    </h1>
+
+    <button type="button" class="home__start hover-target" id="startBtn">START</button>
+
+    <!-- 캐릭터 선택: 캐릭터는 js/home.js 의 CHARACTERS 목록으로 만들어집니다 -->
+    <section class="carousel" aria-label="캐릭터 선택">
+      <div class="carousel__stage" id="stage">
+        <button type="button" class="carousel__arrow carousel__arrow--prev" id="prevBtn" aria-label="이전 캐릭터">
+          <svg viewBox="0 0 50 70" aria-hidden="true"><path d="M50 0 L0 35 L50 70 Z"/></svg>
+        </button>
+        <button type="button" class="carousel__arrow carousel__arrow--next" id="nextBtn" aria-label="다음 캐릭터">
+          <svg viewBox="0 0 50 70" aria-hidden="true"><path d="M0 0 L50 35 L0 70 Z"/></svg>
+        </button>
+      </div>
+      <button type="button" class="carousel__custom hover-target" id="customBtn">CUSTOM</button>
+    </section>
+
+  </main>
+
+  <!-- CUSTOM 팝업 (커스터마이징 기능은 추후 이 안에 추가) -->
+  <div class="modal" id="customModal">
+    <div class="modal__panel modal__panel--sm" role="dialog" aria-modal="true" aria-labelledby="customTitle">
+      <button type="button" class="modal__close" data-close aria-label="닫기"><span></span><span></span></button>
+      <h2 class="modal__title" id="customTitle">CUSTOM</h2>
+      <p class="custom-panel__target" id="customName"></p>
+      <p class="custom-panel__desc">커스터마이징 기능은 준비 중입니다.</p>
+      <button type="button" class="custom-panel__ok" data-close>OK</button>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
