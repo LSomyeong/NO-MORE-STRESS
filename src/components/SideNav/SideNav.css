@@ -1,0 +1,68 @@
+.side-nav {
+  position: fixed;
+  z-index: 10;
+  left: var(--side-pad);
+  /* 레퍼런스 기준: 헤더 아래 약 19vh 지점에서 시작 */
+  top: calc(var(--header-h) + 17.6vh);
+  pointer-events: none;
+}
+
+.side-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 5.9vh, 64px);
+  pointer-events: auto;
+}
+
+.side-nav li {
+  transition:
+    opacity 0.3s ease,
+    transform 0.45s var(--ease-out);
+  transition-delay: calc(var(--i) * 30ms);
+}
+
+.side-nav.is-hidden li {
+  opacity: 0;
+  transform: translateX(-16px);
+  pointer-events: none;
+}
+
+.side-nav__link {
+  position: relative;
+  display: inline-block;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding: 4px 0;
+}
+
+/* 활성 메뉴: 굵게 + 라임 포인트 바 (제한적 사용) */
+.side-nav__link.is-active {
+  font-weight: 700;
+}
+.side-nav__link::before {
+  content: '';
+  position: absolute;
+  left: -22px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  border: 1.5px solid var(--c-text);
+  transform: translateY(-50%) scale(0);
+  transition: transform 0.4s var(--ease-spring);
+}
+.side-nav__link.is-active::before {
+  transform: translateY(-50%) scale(1);
+}
+
+/* 태블릿/모바일: 세로 메뉴는 숨기고 햄버거 메뉴로만 접근 */
+@media (max-width: 1100px) {
+  .side-nav {
+    display: none;
+  }
+}
